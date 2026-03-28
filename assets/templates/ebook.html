@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: A5;
+            margin: 1.5cm;
+            @bottom-center {
+                content: counter(page);
+                font-size: 9pt;
+                color: #999;
+            }
+        }
+        body {
+            font-family: 'Noto Serif SC', 'WenQuanYi Zen Hei', serif;
+            line-height: 2;
+            color: #333;
+            font-size: 11pt;
+            text-align: justify;
+        }
+        
+        /* 封面 */
+        .cover {
+            text-align: center;
+            padding-top: 200px;
+            page-break-after: always;
+        }
+        .cover h1 {
+            font-size: 24pt;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .cover .author {
+            font-size: 12pt;
+            color: #7f8c8d;
+            margin-top: 40px;
+        }
+        
+        /* 目录 */
+        .toc {
+            page-break-after: always;
+        }
+        .toc h2 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        
+        /* 章节 */
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-top: 50px;
+            margin-bottom: 30px;
+            font-size: 18pt;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+            font-size: 14pt;
+        }
+        p {
+            text-indent: 2em;
+            margin: 10px 0;
+        }
+        .dialogue {
+            margin: 15px 0;
+            padding-left: 2em;
+        }
+        .dialogue .speaker {
+            font-weight: bold;
+            color: #34495e;
+        }
+        
+        /* 分隔线 */
+        hr {
+            border: none;
+            text-align: center;
+            margin: 30px 0;
+        }
+        hr::before {
+            content: "* * *";
+            color: #bdc3c7;
+        }
+    </style>
+</head>
+<body>
+    <!-- 封面 -->
+    <div class="cover">
+        <h1>{{title}}</h1>
+        <div class="author">{{author}}</div>
+    </div>
+    
+    <!-- 内容 -->
+    {{content}}
+</body>
+</html>

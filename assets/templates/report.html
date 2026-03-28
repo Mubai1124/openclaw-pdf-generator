@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: A4;
+            margin: 2.5cm;
+            @top-center {
+                content: "{{title}}";
+                font-size: 10pt;
+                color: #7f8c8d;
+            }
+            @bottom-right {
+                content: "第 " counter(page) " 页";
+                font-size: 10pt;
+                color: #7f8c8d;
+            }
+        }
+        body {
+            font-family: 'Noto Sans SC', 'WenQuanYi Zen Hei', sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+        }
+        
+        /* 封面 */
+        .cover {
+            text-align: center;
+            padding-top: 150px;
+            page-break-after: always;
+        }
+        .cover h1 {
+            font-size: 32pt;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .cover .subtitle {
+            font-size: 16pt;
+            color: #7f8c8d;
+            margin-bottom: 80px;
+        }
+        .cover .meta {
+            font-size: 12pt;
+            color: #95a5a6;
+        }
+        
+        /* 正文 */
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #34495e;
+            margin-top: 20px;
+        }
+        
+        /* 表格 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #ecf0f1;
+        }
+        
+        /* 强调 */
+        .highlight {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #f39c12;
+            margin: 20px 0;
+        }
+        .note {
+            background-color: #d4edda;
+            padding: 15px;
+            border-left: 4px solid #27ae60;
+            margin: 20px 0;
+        }
+        
+        /* 图表占位 */
+        .chart-placeholder {
+            background-color: #f8f9fa;
+            border: 2px dashed #bdc3c7;
+            padding: 40px;
+            text-align: center;
+            color: #7f8c8d;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 封面 -->
+    <div class="cover">
+        <h1>{{title}}</h1>
+        <div class="subtitle">专业报告</div>
+        <div class="meta">
+            <p>作者: {{author}}</p>
+            <p>日期: {{date}}</p>
+        </div>
+    </div>
+    
+    <!-- 正文 -->
+    {{content}}
+</body>
+</html>
